@@ -1,40 +1,36 @@
 const express = require('express');
-const { getBooks, addBook, deleteBook, updateBook } = require('./booksRep');
-
 const app = express();
-const port = 3000;
 app.use(express.json());
 
+let books = [
+  { id: 1, title: 'The Lord of the Rings', author: 'J.R.R. Tolkien', price: 25.00, quantity: 10 },
+  { id: 2, title: 'Pride and Prejudice', author: 'Jane Austen', price: 15.50, quantity: 5 },
+  { id: 3, title: 'To Kill a Mockingbird', author: 'Harper Lee', price: 10.00, quantity: 7 }
+];
 
-app.get('/', (req, res) => {
-res.status(200).json(getBooks());
+app.get('/books', (req, res) => res.json(books));
+
+app.get('/books/:id', (req, res) => {
+  const book = books.find(b => b.id === parseInt(req.params.id));
+  console.log(typeof req.params.id, " ", book);
+  book ? res.json(book) : res.status(201).send(" book not found");
 });
 
-
-app.post('/', (req, res) => {
-const { id, title, author } = req.body;
-addBook({ id, title, author });
-res.status(201).json({ message: 'Book added successfully' + JSON.stringify(getBooks()) });
+app.post('/books', (req, res) => {
+  const { title, author, price, quantity } = req.body;
+  const newBook = { id: books.length + 1, title, author, price, quantity };
+  books.push(newBook);
+  res.status(201).json(newBook);
 });
 
+app.patch('/books', (req, res) => res.send("in the patch method"));
+app.put('/books', (req, res) => res.send("in the put method"));
 
-app.delete('/:id', (req, res) => {
-const id = parseInt(req.params.id);
-deleteBook(id);
-// Handle delete logic here
-res.status(200).json(getBooks());
+app.delete('/books/:id', (req, res) => {
+  const len = books.length;
+  books = books.filter(b => b.id !== parseInt(req.params.id));
+  if (books.length === len) return res.status(404).json({ message: 'Book not found' });
+  res.json({ message: 'Book deleted successfully' });
 });
 
-
-app.put('/:id', (req, res) => {
-const id = parseInt(req.params.id);
-const updatedBook = req.body;
-updateBook(id, updatedBook);
-// Handle update logic here
-res.status(200).json(getBooks());
-});
-
-
-app.listen(port, () => {
-console.log(`Server is running on http://localhost:${port}`);
-});
+app.listen(3000, () => console.log('Server is running on http://localhost:3000'));
