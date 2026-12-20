@@ -1,44 +1,20 @@
 const express = require('express');
-const path = require('path');
 const app = express();
-const port = 3000;
 
-
-app.use(express.static(path.join(__dirname)));
+app.use(express.static(__dirname));
 app.use(express.urlencoded({ extended: true }));
 
+const show = (method, { name, branch, semester }) => `
+  <h2>Student Information (${method})</h2>
+  <p>Name: <b>${name}</b></p>
+  <p>Branch: <u>${branch}</u></p>
+  <p>Semester: ${semester}</p>
+  <br><a href="/">Go Back</a>`;
 
-app.get('/submit-get', (req, res) => {
-    const name = req.query.name;
-    const branch = req.query.branch;
-    const semester = req.query.semester;
-    const htmlResponse = `
-        <h2>Student Information (GET)</h2>
-        <p>Name: <b>${name}</b></p>
-        <p>Branch: <u>${branch}</u></p>
-        <p>Semester: ${semester}</p>
-        <br>
-        <a href="/">Go Back</a>
-    `;
-    res.send(htmlResponse);
+app.get('/submit-get', (req, res) => res.send(show('GET', req.query)));
+app.post('/submit-post', (req, res) => res.send(show('POST', req.body)));
+
+app.listen(3000, () => {
+  console.log('Server is listening at http://localhost:3000');
+  console.log('Open your browser and navigate to http://localhost:3000/index.html');
 });
-
-
-app.post('/submit-post', (req, res) => {
-    // Data is in req.body for POST requests
-    const name = req.body.name;
-    const branch = req.body.branch;
-    const semester = req.body.semester;
-    const htmlResponse = `   <h2>Student Information (POST)</h2>
-        <p>Name: <b>${name}</b></p>
-        <p>Branch: <u>${branch}</u></p>
-        <p>Semester: ${semester}</p>    <br>
-        <a href="/">Go Back</a> `;
-    res.send(htmlResponse);
-});
-
-
-app.listen(port, () => {
-    console.log(`Server is listening at http://localhost:${port}`);
-});
- 

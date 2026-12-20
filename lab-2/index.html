@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Student Information</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+    .container { max-width: 500px; margin: auto; }
+    h2 { text-align: center; }
+    form { margin-bottom: 20px; border: 1px solid #ccc; padding: 20px; border-radius: 8px; }
+    label { display: block; margin-bottom: 5px; }
+    input { width: 100%; padding: 8px; margin-bottom: 10px; box-sizing: border-box; }
+    button { padding: 10px 15px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Student Information Form</h2>
+    <form action="/submit-get" method="get">
+      <h3>Using GET Method</h3>
+      <label>Name:</label><input name="name" required>
+      <label>Branch:</label><input name="branch" required>
+      <label>Semester:</label><input name="semester" required>
+      <button>Submit (GET)</button>
+    </form>
+    <form action="/submit-post" method="post">
+      <h3>Using POST Method</h3>
+      <label>Name:</label><input name="name" required>
+      <label>Branch:</label><input name="branch" required>
+      <label>Semester:</label><input name="semester" required>
+      <button>Submit (POST)</button>
+    </form>
+  </div>
+</body>
+</html>
