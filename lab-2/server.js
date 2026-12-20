@@ -15,6 +15,6 @@ app.get('/submit-get', (req, res) => res.send(show('GET', req.query)));
 app.post('/submit-post', (req, res) => res.send(show('POST', req.body)));
 
 app.listen(8080, () => {
-  console.log('Server is listening at http://localhost:3000');
-  console.log('Open your browser and navigate to http://localhost:3000/index.html');
+  console.log('Server is listening at http://localhost:8080');
+  console.log('Open your browser and navigate to http://localhost:8080/index.html');
 });
