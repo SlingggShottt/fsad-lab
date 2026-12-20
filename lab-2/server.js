@@ -14,7 +14,7 @@ const show = (method, { name, branch, semester }) => `
 app.get('/submit-get', (req, res) => res.send(show('GET', req.query)));
 app.post('/submit-post', (req, res) => res.send(show('POST', req.body)));
 
-app.listen(3000, () => {
+app.listen(8080, () => {
   console.log('Server is listening at http://localhost:3000');
   console.log('Open your browser and navigate to http://localhost:3000/index.html');
 });
