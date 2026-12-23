@@ -8,7 +8,7 @@ const fetchAll = () => axios.get(API).then(r => r.data);
 
 export default function App() {
   const [list, setList] = useState([]);
-  const [form, setForm] = useState(null); // null = show list, object = show form
+  const [form, setForm] = useState(null); 
 
   useEffect(() => { fetchAll().then(setList); }, []);
 

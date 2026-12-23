@@ -1,10 +1,6 @@
-// Optional: use a throwaway database so you don't touch real data
 use textsearch_demo
 
-// Optional: uncomment to start fresh if you re-run this
-// db.catalog.drop()
 
-// Step 1: Insert data
 db.catalog.insertMany([
   {
     item_id: "A001",
@@ -32,10 +28,10 @@ db.catalog.insertMany([
   }
 ]);
 
-// Step 2: Create the text index
+
 db.catalog.createIndex({ name: "text", description: "text", tags: "text" });
 
-// Step 3a: Original version (aggregation pipeline)
+
 db.catalog.aggregate([
   { $match: { $text: { $search: "durable backpack" } } },
   { $project: { _id: 0, name: 1, price: 1, score: { $meta: "textScore" } } }
